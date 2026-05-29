@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+}
+
+#ad {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    width: 450px;
+
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.show {
+    opacity: 1 !important;
+}
+</style>
+</head>
+<body>
+
+<video id="ad" muted>
+    <source src="https://stream.mux.com/XEB00G26mMw00wrJ02EyJZu87VptZDdNFEEq2xzOSrAmak.m3u8?redundant_streams=true" type="video/mp4">
+</video>
+
+<script>
+const ad = document.getElementById("ad");
+
+function showAd() {
+    ad.classList.add("show");
+    ad.currentTime = 0;
+    ad.play();
+
+    setTimeout(() => {
+        ad.classList.remove("show");
+    }, 12000); // how long it stays up
+}
+
+// show every 15 mins
+setInterval(showAd, 900000);
+
+// optional first popup after 10 sec
+setTimeout(showAd, 10000);
+</script>
+
+</body>
+</html>
